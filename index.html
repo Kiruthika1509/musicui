@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <center>
+<head>
+<title>Music Playlist</title>
+
+<style>
+    body {
+        background-color: #2b1515;
+        color: white;
+        font-family: Arial;
+        padding: 30px;
+    }
+
+    .playlist {
+        list-style: none;
+        padding: 0;
+        width: 300px;
+    }
+
+    .playlist li {
+        background: #2a2a2a;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    /* Hover effect */
+    .playlist li:hover {
+        background: #444;
+    }
+
+    /* Active (clicked) song */
+    .playlist li.active {
+        background: #1d3cb9;
+        color: black;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>🎧 Music Playlist</h2>
+
+<ul class="playlist" id="playlist">
+    <li>Idhayaa</li>
+    <li>Kannadi Poove</li>
+    <li>Maatikkinaaru Orutharu</li>
+    <li>Vazhithunaiye</li>
+    <li>Yendi Vittu Pona</li>
+</ul>
+
+<script>
+    const songs = document.querySelectorAll("#playlist li");
+
+    songs.forEach(song => {
+        song.onclick = () => {
+            // remove color from all
+            songs.forEach(s => s.classList.remove("active"));
+
+            // add color to clicked one
+            song.classList.add("active");
+        };
+    });
+</script>
+
+</body>
+</center>
+</html>
